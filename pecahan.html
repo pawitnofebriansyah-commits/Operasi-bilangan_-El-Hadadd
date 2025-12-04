@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Operasi Dasar Matematika — Versi Lengkap dengan Pembahasan Langkah</title>
+  <meta name="description" content="Materi operasi dasar matematika: penjumlahan, pengurangan, perkalian, dan pembagian. Contoh, langkah, dan latihan interaktif." />
+  <style>
+    :root{--bg:#f7f8fb;--card:#ffffff;--accent:#0b6cf5;--muted:#6b7280}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:linear-gradient(180deg,#eef3ff 0%,var(--bg) 40%);color:#111}
+    .container{max-width:900px;margin:48px auto;padding:28px}
+    header{display:flex;align-items:center;gap:16px}
+    h1{margin:0;font-size:28px}
+    .lead{color:var(--muted);margin-top:6px}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(12,32,80,0.06);margin-top:18px}
+    label{display:block;font-weight:600;margin-bottom:6px}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    input[type=number],select,input[type=text]{padding:10px;border:1px solid #e6e8ef;border-radius:8px;font-size:16px;width:120px}
+    button{background:var(--accent);color:#fff;padding:10px 14px;border:0;border-radius:10px;font-weight:600;cursor:pointer}
+    button.secondary{background:#e6eefc;color:var(--accent)}
+    pre{background:#0f1724;color:#e6f0ff;padding:12px;border-radius:8px;overflow:auto}
+    section{margin-top:20px}
+    ul{margin:8px 0 0 20px}
+    .examples{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .footer{margin-top:22px;color:var(--muted);font-size:14px}
+    @media(max-width:640px){.examples{grid-template-columns:1fr}input[type=number],select,input[type=text]{width:100%}}
+
+    /*=== ANIMASI SLIDE-IN ===*/
+    .slide{opacity:0;transform:translateY(30px);transition:all .6s ease-out}
+    .slide.slide-in{opacity:1;transform:translateY(0)}
+
+    /* small niceties */
+    .row > div{min-width:120px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Operasi Dasar Matematika</h1>
+        <div class="lead">Pembuat oleh: EL Hadad Nur Syahbani </div>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Pengenalan Singkat</h2>
+      <p>Operasi dasar matematika terdiri dari empat operasi: <strong>penjumlahan</strong>, <strong>pengurangan</strong>, <strong>perkalian</strong>, dan <strong>pembagian</strong>. Di bawah ini definisi singkat dan contoh langkah demi langkah.</p>
+
+      <div class="examples">
+        <div>
+          <h3>Penjumlahan</h3>
+          <p>Menjumlahkan dua bilangan: <em>a + b</em>.</p>
+          <p><strong>Contoh:</strong> 23 + 58</p>
+          <pre>  23
++ 58
+----
+  81</pre>
+        </div>
+        <div>
+          <h3>Pengurangan</h3>
+          <p>Mengurangkan bilangan: <em>a - b</em>. Jika perlu, pinjam dari digit sebelah kiri.</p>
+          <p><strong>Contoh:</strong> 100 - 47</p>
+          <pre> 100
+- 47
+----
+  53</pre>
+        </div>
+        <div>
+          <h3>Perkalian</h3>
+          <p>Perkalian adalah penjumlahan berulang: <em>a × b</em>.</p>
+          <p><strong>Contoh:</strong> 14 × 6 = 84</p>
+        </div>
+        <div>
+          <h3>Pembagian</h3>
+          <p>Pembagian membagi a menjadi b bagian: <em>a ÷ b</em>. Perhatikan sisa (jika ada).</p>
+          <p><strong>Contoh:</strong> 47 ÷ 6 = 7 sisa 5</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="card" id="interactive">
+      <h2>Mulai Latihan Interaktif</h2>
+      <p class="lead">Masukkan dua bilangan, pilih operasi, lalu klik <strong>Hitung</strong> untuk melihat hasil dan langkahnya.</p>
+      <div class="row" style="align-items:center;margin-top:10px">
+        <div>
+          <label for="a">Bilangan A</label>
+          <input id="a" type="number" value="12" />
+        </div>
+        <div>
+          <label for="b">Bilangan B</label>
+          <input id="b" type="number" value="5" />
+        </div>
+        <div>
+          <label for="op">Operasi</label>
+          <select id="op">
+            <option value="+">Penjumlahan (+)</option>
+            <option value="-">Pengurangan (-)</option>
+            <option value="*">Perkalian (×)</option>
+            <option value="/">Pembagian (÷)</option>
+          </select>
+        </div>
+        <div style="align-self:end">
+          <button id="calc">Hitung</button>
+        </div>
+        <div style="align-self:end">
+          <button id="reset" class="secondary">Reset</button>
+        </div>
+      </div>
+
+      <div id="result" style="margin-top:16px;display:none">
+        <h3>Hasil</h3>
+        <pre id="out"></pre>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>Soal Kontekstual</h2>
+      <p>Berikut contoh soal yang kontekstual.</p>
+      <ol>
+        <li>Siti membeli 5 paket pensil, tiap paket berisi 12 pensil. Berapa total pensil yang dimiliki Siti? (perkalian)</li>
+        <li>Andi memiliki 90 kelereng. Ia ingin membaginya ke 8 teman secara rata. Berapa kelereng setiap teman dan berapa sisanya? (pembagian)</li>
+        <li>Sebuah buku seharga Rp45.000, diskon Rp7.500. Berapa harga setelah diskon? (pengurangan)</li>
+      </ol>
+      <p><em>Jawaban singkat:</em> 1) 60 pensil. 2) 11 tiap teman sisa 2. 3) Rp37.500.</p>
+    </section>
+
+    <section class="card">
+      <h2>Latihan Mandiri (acak)</h2>
+      <p>Klik <strong>Soal Baru</strong> untuk menghasilkan soal latihan acak. Kerjakan, lalu klik <strong>Periksa</strong>.</p>
+      <div class="row" style="align-items:center">
+        <div style="flex:1">
+          <label for="qa">Soal</label>
+          <input id="qa" type="text" readonly />
+        </div>
+        <div>
+          <label for="ans">Jawaban Anda</label>
+          <input id="ans" type="number" />
+        </div>
+        <div style="align-self:end">
+          <button id="new">Soal Baru</button>
+        </div>
+        <div style="align-self:end">
+          <button id="check" class="secondary">Periksa</button>
+        </div>
+      </div>
+      <div id="checkOut" style="margin-top:12px;display:none"></div>
+    </section>
+
+    <div class="footer">
+      <small>Silakan unduh atau salin kode ini untuk dipakai di GitHub Pages atau server lokal Anda.</small>
+    </div>
+  </div>
+
+  <script>
+    // helper
+    function formatStep(a,b,op,res,extra){
+      return `Soal: ${a} ${op} ${b}
+Hasil: ${res}${extra?(' — '+extra):''}
+
+Langkah:
+`;
+    }
+
+    const aEl=document.getElementById('a');
+    const bEl=document.getElementById('b');
+    const opEl=document.getElementById('op');
+    const out=document.getElementById('out');
+    const result=document.getElementById('result');
+
+    document.getElementById('calc').addEventListener('click',()=>{
+      const a=Number(aEl.value);
+      const b=Number(bEl.value);
+      const op=opEl.value;
+      if(!isFinite(a)||!isFinite(b)){alert('Masukkan bilangan valid');return}
+      let res,step,extra='';
+      if(op==='+'){
+        res=a+b;
+        step = `Tambahkan a dan b: ${a} + ${b} = ${res}`;
+      } else if(op==='-'){
+        res=a-b;
+        step = `Kurangkan b dari a: ${a} - ${b} = ${res}`;
+      } else if(op==='*'){
+        res=a*b;
+        step = `Perkalian: ${a} × ${b} = ${res}`;
+      } else if(op==='/' ){
+        if(b===0){ out.textContent='Pembagian dengan 0 tidak terdefinisi.'; result.style.display='block'; return }
+        const q=Math.floor(a/b);
+        const r=a%b;
+        res = a/b;
+        extra = (r===0)?'':`sisa ${r} (dibaca: ${q} sisa ${r})`;
+        step = `Bagi a dengan b: ${a} ÷ ${b} = ${q} sisa ${r} 
+Hasil exact = ${res}`;
+      }
+      out.textContent = formatStep(a,b,op,res,extra) + step;
+      result.style.display='block';
+    });
+
+    document.getElementById('reset').addEventListener('click',()=>{
+      aEl.value=12; bEl.value=5; opEl.value='+'; result.style.display='none'; out.textContent='';
+    });
+
+    // latihan acak
+    const qa=document.getElementById('qa');
+    const ans=document.getElementById('ans');
+    const newBtn=document.getElementById('new');
+    const checkBtn=document.getElementById('check');
+    const checkOut=document.getElementById('checkOut');
+    let current={};
+
+    function randInt(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+
+    function generate(){
+      const ops=['+','-','*','/'];
+      const op=ops[randInt(0,ops.length-1)];
+      let x=randInt(1,99), y=randInt(1,99);
+      if(op==='-'){ if(y>x) [x,y]=[y,x]; }
+      if(op==='/' ){ // keep divisible or allow remainder
+        if(Math.random()<0.6){ // make divisible
+          y=randInt(1,12);
+          const q=randInt(1,12);
+          x=q*y;
+        }
+      }
+      current={x,y,op};
+      qa.value=`${x} ${op} ${y}`;
+      ans.value='';
+      checkOut.style.display='none';
+    }
+
+    newBtn.addEventListener('click',generate);
+    checkBtn.addEventListener('click',()=>{
+      const user=Number(ans.value);
+      const {x,y,op}=current;
+      let correct;
+      if(op==='+') correct = x+y;
+      else if(op==='-') correct = x-y;
+      else if(op==='*') correct = x*y;
+      else if(op==='/') correct = x/y;
+      const isOk = Math.abs(user - correct) < 1e-9;
+      checkOut.style.display='block';
+      checkOut.textContent = isOk ? 'Betul ✅ Jawaban benar: ' + correct : 'Salah ❌ Jawaban benar: ' + correct;
+    });
+
+    // --- Animasi Slide dengan Intersection Observer ---
+    const slideTargets = document.querySelectorAll('.card, section');
+    const ioOptions = { threshold: 0.12 };
+    const slideObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('slide-in');
+          // unobserve to improve performance
+          slideObserver.unobserve(entry.target);
+        }
+      });
+    }, ioOptions);
+
+    slideTargets.forEach(el=>{
+      el.classList.add('slide');
+      slideObserver.observe(el);
+    });
+
+    // generate first soal
+    generate();
+  </script>
+</body>
+</html>
